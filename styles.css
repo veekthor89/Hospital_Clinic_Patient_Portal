@@ -1,0 +1,57 @@
+/* Base styles for the patient portal */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: #1F2937;
+}
+
+/* Custom focus styles */
+button:focus, a:focus, input:focus {
+    outline: 2px solid #0EA5E9;
+    outline-offset: 2px;
+}
+
+/* Animation for cards */
+.card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F3F4F6;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #9CA3AF;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6B7280;
+}
+
+/* Print styles for medical records */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #medical-history, #medical-history * {
+        visibility: visible;
+    }
+    #medical-history {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}

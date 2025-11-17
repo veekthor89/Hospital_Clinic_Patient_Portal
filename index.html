@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack Patient Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#f0f9ff',
+                100: '#e0f2fe',
+                200: '#bae6fd',
+                300: '#7dd3fc',
+                400: '#38bdf8',
+                500: '#0ea5e9',
+                600: '#0284c7',
+                700: '#0369a1',
+                800: '#075985',
+                900: '#0c4a6e',
+              },
+              secondary: {
+                50: '#f0fdf4',
+                100: '#dcfce7',
+                200: '#bbf7d0',
+                300: '#86efac',
+                400: '#4ade80',
+                500: '#22c55e',
+                600: '#16a34a',
+                700: '#15803d',
+                800: '#166534',
+                900: '#14532d',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <custom-navbar></custom-navbar>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Welcome Section -->
+        <section class="mb-12">
+            <div class="bg-primary-100 rounded-xl p-6 shadow-sm">
+                <h1 class="text-3xl font-bold text-primary-800 mb-2">Welcome back, <span class="text-secondary-600">Cody Rhodes</span></h1>
+                <p class="text-gray-600">Manage your health and appointments in one place</p>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="mb-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border-l-4 border-primary-500 hover:shadow-md transition-all">
+                <div class="flex items-center mb-4">
+                    <div class="bg-primary-100 p-3 rounded-full mr-4">
+                        <i data-feather="calendar" class="text-primary-600"></i>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800">Upcoming Appointments</h2>
+                </div>
+                <p class="text-gray-600 mb-4">View and manage your scheduled visits</p>
+                <a href="#appointments" class="text-primary-500 font-medium hover:underline">View schedule →</a>
+            </div>
+
+            <div class="bg-white rounded-xl p-6 shadow-sm border-l-4 border-secondary-500 hover:shadow-md transition-all">
+                <div class="flex items-center mb-4">
+                    <div class="bg-secondary-100 p-3 rounded-full mr-4">
+                        <i data-feather="file-text" class="text-secondary-600"></i>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800">Prescriptions</h2>
+                </div>
+                <p class="text-gray-600 mb-4">Access your current medications</p>
+                <a href="#prescriptions" class="text-secondary-500 font-medium hover:underline">View prescriptions →</a>
+            </div>
+
+            <div class="bg-white rounded-xl p-6 shadow-sm border-l-4 border-gray-500 hover:shadow-md transition-all">
+                <div class="flex items-center mb-4">
+                    <div class="bg-gray-100 p-3 rounded-full mr-4">
+                        <i data-feather="activity" class="text-gray-600"></i>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800">Medical Records</h2>
+                </div>
+                <p class="text-gray-600 mb-4">Review your health history</p>
+                <a href="#medical-history" class="text-gray-600 font-medium hover:underline">View records →</a>
+            </div>
+        </section>
+
+        <!-- Upcoming Appointments -->
+        <section id="appointments" class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Your Appointments</h2>
+                <a href="#"
+                    class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg flex items-center transition-colors">
+                    <i data-feather="plus" class="mr-2"></i> Book New Appointment
+                </a>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date & Time</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Doctor</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Specialty</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-medium text-gray-900">May 24, 2023</div>
+                                    <div class="text-sm text-gray-500">10:00 AM</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="flex-shrink-0 h-10 w-10">
+                                            <img class="h-10 w-10 rounded-full" src="http://static.photos/medical/200x200/1" alt="">
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-gray-900">Dr. Sarah Johnson</div>
+                                            <div class="text-sm text-gray-500">Cardiology</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Cardiology</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Confirmed</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a href="#" class="text-primary-500 hover:text-primary-700 mr-3">View</a>
+                                    <a href="#" class="text-red-500 hover:text-red-700">Cancel</a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-medium text-gray-900">June 2, 2023</div>
+                                    <div class="text-sm text-gray-500">2:30 PM</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="flex-shrink-0 h-10 w-10">
+                                            <img class="h-10 w-10 rounded-full" src="http://static.photos/medical/200x200/2" alt="">
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-gray-900">Dr. Michael Chen</div>
+                                            <div class="text-sm text-gray-500">Orthopedics</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Orthopedics</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a href="#" class="text-primary-500 hover:text-primary-700 mr-3">View</a>
+                                    <a href="#" class="text-red-500 hover:text-red-700">Cancel</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prescriptions -->
+        <section id="prescriptions" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Your Prescriptions</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-sm p-6 border-t-4 border-secondary-500">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Lisinopril</h3>
+                            <p class="text-sm text-gray-500">10mg tablet</p>
+                        </div>
+                        <span class="bg-secondary-100 text-secondary-800 text-xs px-2 py-1 rounded-full">Active</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Dosage:</span>
+                            <span class="text-sm font-medium">1 tablet daily</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Refills:</span>
+                            <span class="text-sm font-medium">3 remaining</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Prescribed:</span>
+                            <span class="text-sm">Jan 15, 2023</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Expires:</span>
+                            <span class="text-sm">Jan 15, 2024</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100">
+                        <button class="w-full bg-secondary-50 hover:bg-secondary-100 text-secondary-600 py-2 rounded-lg flex items-center justify-center transition-colors">
+                            <i data-feather="download" class="mr-2"></i> Download Prescription
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 border-t-4 border-secondary-500">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Metformin</h3>
+                            <p class="text-sm text-gray-500">500mg tablet</p>
+                        </div>
+                        <span class="bg-secondary-100 text-secondary-800 text-xs px-2 py-1 rounded-full">Active</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Dosage:</span>
+                            <span class="text-sm font-medium">2 tablets daily</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Refills:</span>
+                            <span class="text-sm font-medium">1 remaining</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Prescribed:</span>
+                            <span class="text-sm">Mar 5, 2023</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Expires:</span>
+                            <span class="text-sm">Mar 5, 2024</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100">
+                        <button class="w-full bg-secondary-50 hover:bg-secondary-100 text-secondary-600 py-2 rounded-lg flex items-center justify-center transition-colors">
+                            <i data-feather="download" class="mr-2"></i> Download Prescription
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 border-t-4 border-gray-400">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Ibuprofen</h3>
+                            <p class="text-sm text-gray-500">200mg tablet</p>
+                        </div>
+                        <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full">Expired</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Dosage:</span>
+                            <span class="text-sm font-medium">As needed</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Refills:</span>
+                            <span class="text-sm font-medium">0 remaining</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Prescribed:</span>
+                            <span class="text-sm">Oct 10, 2022</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Expires:</span>
+                            <span class="text-sm">Apr 10, 2023</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100">
+                        <button class="w-full bg-gray-50 hover:bg-gray-100 text-gray-600 py-2 rounded-lg flex items-center justify-center transition-colors">
+                            <i data-feather="download" class="mr-2"></i> Download Prescription
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medical History -->
+        <section id="medical-history" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Medical History</h2>
+            
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="border-b border-gray-200">
+                    <nav class="flex -mb-px">
+                        <button class="mr-8 py-4 px-1 border-b-2 border-primary-500 font-medium text-sm text-primary-600">Allergies</button>
+                        <button class="mr-8 py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">Conditions</button>
+                        <button class="mr-8 py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">Procedures</button>
+                        <button class="mr-8 py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">Immunizations</button>
+                        <button class="mr-8 py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">Test Results</button>
+                    </nav>
+                </div>
+                <div class="p-6">
+                    <div class="mb-6">
+                        <h3 class="text-lg font-medium text-gray-900 mb-3">Recorded Allergies</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-500">
+                                    <i data-feather="alert-circle"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-sm font-medium text-gray-900">Penicillin</h4>
+                                    <p class="text-sm text-gray-500">Recorded on March 12, 2018</p>
+                                    <p class="mt-1 text-sm text-gray-700">Reaction: Skin rash, difficulty breathing</p>
+                                    <p class="mt-1 text-sm text-gray-700">Severity: High</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-500">
+                                    <i data-feather="alert-triangle"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-sm font-medium text-gray-900">Sulfa Drugs</h4>
+                                    <p class="text-sm text-gray-500">Recorded on January 5, 2015</p>
+                                    <p class="mt-1 text-sm text-gray-700">Reaction: Nausea, vomiting</p>
+                                    <p class="mt-1 text-sm text-gray-700">Severity: Moderate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900 mb-3">Chronic Conditions</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-500">
+                                    <i data-feather="activity"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-sm font-medium text-gray-900">Type 2 Diabetes</h4>
+                                    <p class="text-sm text-gray-500">Diagnosed on July 8, 2020</p>
+                                    <p class="mt-1 text-sm text-gray-700">Diagnosed by Dr. Sarah Johnson</p>
+                                    <p class="mt-1 text-sm text-gray-700">Status: Controlled with medication</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-500">
+                                    <i data-feather="heart"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-sm font-medium text-gray-900">Hypertension</h4>
+                                    <p class="text-sm text-gray-500">Diagnosed on May 22, 2019</p>
+                                    <p class="mt-1 text-sm text-gray-700">Diagnosed by Dr. Michael Chen</p>
+                                    <p class="mt-1 text-sm text-gray-700">Status: Controlled with lifestyle changes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <custom-footer></custom-footer>
+    
+    <script>
+        feather.replace();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
